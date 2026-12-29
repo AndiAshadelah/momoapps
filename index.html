@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momo's Shop (@sunkielf) — Katalog App Premium</title>
+  <meta name="description" content="Katalog aplikasi premium bergaransi oleh Momo (@sunkielf). Klik kartu aplikasi untuk pilih paket, cek keranjang langsung, dan order via X atau WhatsApp." />
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body>
+  <!-- OPENING STORYBOOK CURTAIN REVEAL (Only on initial page open) -->
+  <div id="curtain-intro" class="curtain-intro" aria-hidden="true">
+    <svg class="curtain-valance" viewBox="0 0 1200 110" preserveAspectRatio="none">
+      <path d="M0,0 L1200,0 L1200,48 Q1050,108 900,48 Q750,108 600,48 Q450,108 300,48 Q150,108 0,48 Z" fill="#f5a2c6" stroke="#f4d275" stroke-width="5" />
+      <path d="M0,0 L1200,0 L1200,26 Q1050,76 900,26 Q750,76 600,26 Q450,76 300,26 Q150,76 0,26 Z" fill="#fbc5dc" opacity="0.72" />
+    </svg>
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-emblem">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c752" aria-hidden="true">
+        <path d="M12 2l2.6 6.2L21 9.5l-4.9 4.4 1.4 6.6L12 17.2 6.5 20.5l1.4-6.6L3 9.5l6.4-1.3z"/>
+      </svg>
+      <span>Momo's Shop &bull; @sunkielf</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4c752" aria-hidden="true">
+        <path d="M12 2l2.6 6.2L21 9.5l-4.9 4.4 1.4 6.6L12 17.2 6.5 20.5l1.4-6.6L3 9.5l6.4-1.3z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- FLOATING CAPSULE NAVBAR -->
+  <header class="nav-shell">
+    <div class="capsule-nav">
+      <a href="#beranda" class="brand" aria-label="Momo's Shop Beranda">
+        <img src="assets/avatar.png" alt="Avatar Momo" class="brand-avatar" />
+        <span class="brand-meta">
+          <span class="brand-name">
+            Momo's Shop
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#f4c752" aria-hidden="true">
+              <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+            </svg>
+          </span>
+          <span class="brand-handle">Buku Milik Momo &bull; @sunkielf</span>
+        </span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Navigasi halaman">
+        <a href="#cara-order" class="nav-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Cara Order
+        </a>
+        <a href="#katalog" class="nav-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+          </svg>
+          Katalog
+        </a>
+        <a href="#garansi" class="nav-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Garansi
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="icon-circle-btn icon-circle-wa" id="nav-wa-link" aria-label="Chat WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+        </a>
+
+        <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="x-pill" id="top-x-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="x-pill-label">@sunkielf</span>
+        </a>
+
+        <button type="button" class="cart-trigger" id="btn-open-drawer" aria-label="Buka keranjang belanja">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-total-inline" id="top-cart-total">Rp0</span>
+          <span class="cart-badge" id="top-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- DECORATED STORYBOOK HERO -->
+    <section id="beranda" class="hero">
+      <div class="wrap">
+        <div class="hero-stage">
+          <!-- 4 Custom 3D Glossy Pastel Ornaments around the Hero Header -->
+          <!-- 1. Top-Left: 3D Plush Pastel Butterfly -->
+          <svg class="hero-deco deco-tl" width="54" height="48" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="bfWingTop" cx="32%" cy="26%" r="75%">
+                <stop offset="0%" stop-color="#fff0f6"/>
+                <stop offset="48%" stop-color="#f9a7cb"/>
+                <stop offset="100%" stop-color="#d46394"/>
+              </radialGradient>
+              <radialGradient id="bfWingBot" cx="35%" cy="28%" r="75%">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="55%" stop-color="#f8d474"/>
+                <stop offset="100%" stop-color="#d59a2e"/>
+              </radialGradient>
+              <linearGradient id="bfBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7c525b"/>
+                <stop offset="100%" stop-color="#3e2329"/>
+              </linearGradient>
+            </defs>
+            <!-- Lower 3D Wings -->
+            <ellipse cx="22" cy="38" rx="11" ry="12" transform="rotate(22 22 38)" fill="url(#bfWingBot)"/>
+            <ellipse cx="42" cy="38" rx="11" ry="12" transform="rotate(-22 42 38)" fill="url(#bfWingBot)"/>
+            <!-- Upper 3D Wings -->
+            <ellipse cx="18" cy="22" rx="15" ry="12" transform="rotate(-24 18 22)" fill="url(#bfWingTop)"/>
+            <ellipse cx="46" cy="22" rx="15" ry="12" transform="rotate(24 46 22)" fill="url(#bfWingTop)"/>
+            <!-- Specular Gloss Highlights on Wings -->
+            <ellipse cx="14" cy="18" rx="6" ry="3.2" transform="rotate(-28 14 18)" fill="#ffffff" opacity="0.72"/>
+            <ellipse cx="43" cy="17" rx="5.5" ry="3" transform="rotate(22 43 17)" fill="#ffffff" opacity="0.65"/>
+            <circle cx="20" cy="37" r="3" fill="#ffffff" opacity="0.55"/>
+            <circle cx="43" cy="37" r="3" fill="#ffffff" opacity="0.55"/>
+            <!-- 3D Plump Body & Antennae -->
+            <path d="M29 14 Q25 7 21 8" stroke="#6b454e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35 14 Q39 7 43 8" stroke="#6b454e" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20.5" cy="8" r="2.2" fill="#f8d474"/>
+            <circle cx="43.5" cy="8" r="2.2" fill="#f8d474"/>
+            <rect x="28.5" y="14" width="7" height="28" rx="3.5" fill="url(#bfBody)"/>
+            <ellipse cx="31" cy="20" rx="1.4" ry="4" fill="#ffffff" opacity="0.35"/>
+          </svg>
+
+          <!-- Top-Center: 3D Ribbon Bow Pill -->
+          <div class="hero-bow" aria-hidden="true">
+            <svg width="20" height="16" viewBox="0 0 28 22" fill="none">
+              <defs>
+                <radialGradient id="bowPink3d" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#ffeef5"/>
+                  <stop offset="55%" stop-color="#f7a3c7"/>
+                  <stop offset="100%" stop-color="#d26595"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="7.5" cy="11" rx="6.5" ry="5.2" transform="rotate(-14 7.5 11)" fill="url(#bowPink3d)"/>
+              <ellipse cx="20.5" cy="11" rx="6.5" ry="5.2" transform="rotate(14 20.5 11)" fill="url(#bowPink3d)"/>
+              <ellipse cx="6" cy="9.2" rx="2.4" ry="1.2" transform="rotate(-16 6 9.2)" fill="#ffffff" opacity="0.7"/>
+              <ellipse cx="19.5" cy="9.2" rx="2.4" ry="1.2" transform="rotate(14 19.5 9.2)" fill="#ffffff" opacity="0.65"/>
+              <circle cx="14" cy="11" r="3.6" fill="url(#bfWingBot)"/>
+              <circle cx="13" cy="9.8" r="1.1" fill="#ffffff" opacity="0.8"/>
+            </svg>
+            <span>Dongeng Sebelum Tidur &bull; Buku Milik Momo</span>
+          </div>
+
+          <!-- 2. Top-Right: 3D Marshmallow Cloud + Glossy Golden Star -->
+          <svg class="hero-deco deco-tr" width="60" height="48" viewBox="0 0 68 54" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="cloud3d" cx="38%" cy="22%" r="78%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="68%" stop-color="#edf4ff"/>
+                <stop offset="100%" stop-color="#b9cef2"/>
+              </radialGradient>
+              <radialGradient id="starGold3d" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#fffbe0"/>
+                <stop offset="50%" stop-color="#fad86d"/>
+                <stop offset="100%" stop-color="#d49626"/>
+              </radialGradient>
+            </defs>
+            <!-- 3D Fluffy Cloud -->
+            <circle cx="19" cy="34" r="11" fill="url(#cloud3d)"/>
+            <circle cx="33" cy="24" r="14.5" fill="url(#cloud3d)"/>
+            <circle cx="47" cy="33" r="11.5" fill="url(#cloud3d)"/>
+            <rect x="17" y="29" width="32" height="16" rx="8" fill="url(#cloud3d)"/>
+            <!-- Cloud Soft Gloss -->
+            <ellipse cx="29" cy="17" rx="6.5" ry="3.2" transform="rotate(-18 29 17)" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="16" cy="29" rx="4" ry="2.2" transform="rotate(-20 16 29)" fill="#ffffff" opacity="0.75"/>
+            <!-- 3D Glossy Floating Star -->
+            <path d="M51 6 L54.4 13.2 L62.2 14.3 L56.5 19.8 L57.9 27.6 L51 23.9 L44.1 27.6 L45.5 19.8 L39.8 14.3 L47.6 13.2 Z" fill="url(#starGold3d)" stroke="#f6e39c" stroke-width="0.8" stroke-linejoin="round"/>
+            <ellipse cx="49" cy="14" rx="2.6" ry="1.4" transform="rotate(-25 49 14)" fill="#ffffff" opacity="0.8"/>
+          </svg>
+
+          <!-- 3. Mid-Left: 3D Puffy Candy Heart -->
+          <svg class="hero-deco deco-bl" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="heart3d" cx="32%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="#fff0f6"/>
+                <stop offset="45%" stop-color="#fb9bc4"/>
+                <stop offset="100%" stop-color="#ce5287"/>
+              </radialGradient>
+            </defs>
+            <path d="M24 41 C24 41 6 30.2 6 17.8 C6 11.4 11 6.8 16.8 6.8 C20.3 6.8 22.8 8.6 24 11.1 C25.2 8.6 27.7 6.8 31.2 6.8 C37 6.8 42 11.4 42 17.8 C42 30.2 24 41 24 41 Z" fill="url(#heart3d)"/>
+            <ellipse cx="15.5" cy="15" rx="4.5" ry="2.6" transform="rotate(-32 15.5 15)" fill="#ffffff" opacity="0.75"/>
+            <circle cx="12.5" cy="20.5" r="1.5" fill="#ffffff" opacity="0.55"/>
+          </svg>
+
+          <!-- 4. Mid-Right: 3D Plump Magic Gold Star -->
+          <svg class="hero-deco deco-br" width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="magicStar3d" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#fffbe0"/>
+                <stop offset="48%" stop-color="#fbd96d"/>
+                <stop offset="100%" stop-color="#d29222"/>
+              </radialGradient>
+            </defs>
+            <path d="M24 5 L29.6 16.6 L42.4 18.4 L33.1 27.4 L35.4 40.2 L24 34.1 L12.6 40.2 L14.9 27.4 L5.6 18.4 L18.4 16.6 Z" fill="url(#magicStar3d)" stroke="#fff3c4" stroke-width="1" stroke-linejoin="round"/>
+            <ellipse cx="21" cy="17.5" rx="4.2" ry="2.2" transform="rotate(-28 21 17.5)" fill="#ffffff" opacity="0.82"/>
+            <circle cx="17.5" cy="23.5" r="1.5" fill="#ffffff" opacity="0.6"/>
+          </svg>
+
+          <!-- Banner with Cute Washi-Tape Corners -->
+          <div class="banner-frame-deco">
+            <span class="washi-tape washi-left" aria-hidden="true"></span>
+            <span class="washi-tape washi-right" aria-hidden="true"></span>
+            <div class="banner-stage">
+              <img src="assets/header.png" alt="Header Dongeng Sebelum Tidur — Buku Milik Momo" />
+            </div>
+          </div>
+
+          <!-- Shared 3D Flower Gradient Definitions for Cara Order, Katalog & Garansi -->
+          <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+            <defs>
+              <radialGradient id="leaf3d" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#d8ee9f"/>
+                <stop offset="65%" stop-color="#9cc65c"/>
+                <stop offset="100%" stop-color="#6b9639"/>
+              </radialGradient>
+              <radialGradient id="petalOuter" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#ffe7f1"/>
+                <stop offset="55%" stop-color="#f8aacb"/>
+                <stop offset="100%" stop-color="#d86c9a"/>
+              </radialGradient>
+              <radialGradient id="petalMid" cx="38%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#fff0f6"/>
+                <stop offset="55%" stop-color="#f698bf"/>
+                <stop offset="100%" stop-color="#cb5a8b"/>
+              </radialGradient>
+              <radialGradient id="roseCore" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff4c4"/>
+                <stop offset="60%" stop-color="#f7ce68"/>
+                <stop offset="100%" stop-color="#d69c2e"/>
+              </radialGradient>
+              <radialGradient id="bellGold" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="50%" stop-color="#f9d878"/>
+                <stop offset="100%" stop-color="#d59c30"/>
+              </radialGradient>
+              <linearGradient id="stemGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c9e68a"/>
+                <stop offset="100%" stop-color="#75a33e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Pastel Marquee Ribbon -->
+          <div class="ribbon-ticker" aria-label="Info toko">
+            <div class="ribbon-track">
+              <span class="ribbon-item">★ FAST RESPONSE &bull; ADMIN RAMAH &bull; FULL GARANSI SESUAI SNK &bull; ORDER VIA X @SUNKIELF &amp; WHATSAPP &bull; VOUCHER MOMO5 &amp; DONGENG</span>
+              <span class="ribbon-item">★ FAST RESPONSE &bull; ADMIN RAMAH &bull; FULL GARANSI SESUAI SNK &bull; ORDER VIA X @SUNKIELF &amp; WHATSAPP &bull; VOUCHER MOMO5 &amp; DONGENG</span>
+            </div>
+          </div>
+
+          <div class="lace-divider" aria-hidden="true"></div>
+
+          <!-- Compact Welcome Strip -->
+          <div class="welcome-bar">
+            <div class="welcome-profile">
+              <div class="avatar-charm">
+                <img src="assets/avatar.png" alt="Momo" class="bookplate-avatar" />
+                <span class="avatar-sparkle" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="welcome-copy">
+                <div class="welcome-badges">
+                  <span class="tag-sage">
+                    <span class="tag-dot" aria-hidden="true"></span>
+                    Open Order
+                  </span>
+                  <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="tag-x" id="hero-x-link">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    x.com/sunkielf
+                  </a>
+                </div>
+                <h1 class="hero-title">Katalog App Premium Momo</h1>
+                <p class="hero-desc">
+                  Klik kartu aplikasi untuk pilih durasi paket, cek pesanan langsung di keranjang samping, lalu kirim ke DM X @sunkielf atau WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <div class="welcome-cta-col">
+              <div class="welcome-btns">
+                <a href="#katalog" class="btn btn-cocoa">Lihat Katalog</a>
+                <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="btn btn-blush">Order @sunkielf</a>
+                <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="btn btn-sage" id="hero-wa-link">Chat WhatsApp</a>
+              </div>
+              <div class="mini-trust-row">
+                <span class="mini-trust-chip">♥ 100% Trusted</span>
+                <span class="mini-trust-chip">⚡ Fast Respon</span>
+                <span class="mini-trust-chip">✓ Full Garansi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUTE INTERACTIVE CARA ORDER RIBBON -->
+    <section id="cara-order" class="quick-guide">
+      <div class="wrap">
+        <div class="guide-ribbon">
+          <!-- 3D Plush Pink Rose accent -->
+          <svg class="flower-3d flower-guide-tr" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="46" rx="14" ry="8" transform="rotate(-28 18 46)" fill="url(#leaf3d)"/>
+            <ellipse cx="52" cy="48" rx="14" ry="8" transform="rotate(24 52 48)" fill="url(#leaf3d)"/>
+            <circle cx="36" cy="22" r="14" fill="url(#petalOuter)"/>
+            <circle cx="50" cy="34" r="14" fill="url(#petalOuter)"/>
+            <circle cx="44" cy="48" r="13.5" fill="url(#petalOuter)"/>
+            <circle cx="28" cy="48" r="13.5" fill="url(#petalOuter)"/>
+            <circle cx="22" cy="34" r="14" fill="url(#petalOuter)"/>
+            <circle cx="36" cy="28" r="10.5" fill="url(#petalMid)"/>
+            <circle cx="44" cy="36" r="10" fill="url(#petalMid)"/>
+            <circle cx="36" cy="43" r="10" fill="url(#petalMid)"/>
+            <circle cx="28" cy="36" r="10" fill="url(#petalMid)"/>
+            <circle cx="36" cy="36" r="8" fill="url(#roseCore)"/>
+            <ellipse cx="33.5" cy="33.5" rx="3" ry="1.8" transform="rotate(-25 33.5 33.5)" fill="#ffffff" opacity="0.75"/>
+          </svg>
+
+          <div class="guide-head">
+            <div class="guide-head-left">
+              <span class="guide-kicker">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+                </svg>
+                Cara Order Mudah
+              </span>
+              <span class="guide-sub">4 langkah cepat sampai akun aktif</span>
+            </div>
+            <div class="guide-progress" aria-label="Progres langkah">
+              <span class="guide-progress-label" id="guide-step-counter">Langkah 1 / 4</span>
+              <div class="guide-dots" aria-hidden="true">
+                <span class="g-dot active" data-gdot="0"></span>
+                <span class="g-dot" data-gdot="1"></span>
+                <span class="g-dot" data-gdot="2"></span>
+                <span class="g-dot" data-gdot="3"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-steps-row" id="order-steps">
+            <button type="button" class="step-card step-pink active" data-step="0">
+              <div class="step-card-top">
+                <span class="step-icon-bubble" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                  </svg>
+                </span>
+                <span class="step-title">Klik Kartu App</span>
+              </div>
+              <span class="step-body">Pilih Netflix, Spotify, dll untuk buka daftar paket &amp; harga.</span>
+            </button>
+
+            <button type="button" class="step-card step-gold" data-step="1">
+              <div class="step-card-top">
+                <span class="step-icon-bubble" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </span>
+                <span class="step-title">Cek Keranjang</span>
+              </div>
+              <span class="step-body">Atur jumlah, metode bayar &amp; masukkan voucher diskon.</span>
+            </button>
+
+            <button type="button" class="step-card step-sky" data-step="2">
+              <div class="step-card-top">
+                <span class="step-icon-bubble" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </span>
+                <span class="step-title">Kirim Order</span>
+              </div>
+              <span class="step-body">Salin struk lalu kirim ke DM @sunkielf atau WhatsApp.</span>
+            </button>
+
+            <button type="button" class="step-card step-sage" data-step="3">
+              <div class="step-card-top">
+                <span class="step-icon-bubble" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.6 6.2L21 9.5l-4.9 4.4 1.4 6.6L12 17.2 6.5 20.5l1.4-6.6L3 9.5l6.4-1.3z"></path>
+                  </svg>
+                </span>
+                <span class="step-title">Akun Aktif</span>
+              </div>
+              <span class="step-body">Langsung diproses admin &amp; bergaransi penuh sesuai durasi.</span>
+            </button>
+          </div>
+
+          <div class="step-tip-bar" id="step-tip-bar">
+            <div class="step-tip-left">
+              <span class="step-tip-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+                </svg>
+              </span>
+              <span id="step-tip-text">Tips: Klik langsung kartu aplikasi mana saja untuk melihat seluruh pilihan paket &amp; harganya.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+              <a href="#katalog" class="btn btn-cocoa" id="step-tip-cta" style="padding: 6px 14px; font-size: 0.78rem;">Ke Katalog</a>
+              <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="btn btn-sage" id="step-tip-wa" style="display: none; padding: 6px 14px; font-size: 0.78rem;">Chat WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-COLUMN SPLIT: CATALOG LEFT + STICKY LIVE ORDER BAG RIGHT -->
+    <section id="katalog" class="section">
+      <div class="wrap">
+        <div class="shop-split">
+          <!-- LEFT COLUMN: Cute Catalog Header + Controls + App Cards -->
+          <div>
+            <div class="catalog-wrap-deco">
+              <!-- 3D Golden Bellflower accent -->
+              <svg class="flower-3d flower-catalog-tr" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                <path d="M48 10 C42 12 36 16 34 22" stroke="url(#stemGreen)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M26 23 C31 16 41 16 46 23 C41 25 31 25 26 23 Z" fill="url(#stemGreen)"/>
+                <path d="M24 23 C19 33 16 44 13 51 C19 55 24 53 27 50 C31 55 41 55 45 50 C48 53 53 55 59 51 C56 44 53 33 48 23 Z" fill="url(#bellGold)"/>
+                <path d="M27 28 C25 35 23 41 21 46" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+                <circle cx="32" cy="54" r="3" fill="#fff2b5"/>
+                <circle cx="40" cy="54" r="3" fill="#fff2b5"/>
+              </svg>
+
+              <div class="catalog-controls">
+              <div class="catalog-banner-head">
+                <div class="catalog-head-left">
+                  <span class="catalog-kicker">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+                    </svg>
+                    Daftar Aplikasi
+                  </span>
+                  <h2 class="catalog-main-title">Katalog &amp; Harga</h2>
+                </div>
+                <span class="catalog-count-sticker" id="catalog-count">27 Aplikasi</span>
+              </div>
+
+              <div class="catalog-controls-body">
+                <div class="controls-top">
+                  <div class="search-wrap">
+                    <span class="search-icon-bubble" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                    </span>
+                    <input
+                      type="search"
+                      id="search-input"
+                      class="search-field"
+                      placeholder="Cari aplikasi (Netflix, Spotify, Canva, Claude...)"
+                      autocomplete="off"
+                      aria-label="Cari aplikasi premium"
+                    />
+                    <button type="button" id="search-clear" class="search-clear" aria-label="Hapus pencarian">&times;</button>
+                  </div>
+
+                  <div class="sort-group" id="sort-group" role="group" aria-label="Urutkan katalog">
+                    <button type="button" class="sort-btn active" data-sort="popular">Populer</button>
+                    <button type="button" class="sort-btn" data-sort="cheapest">Termurah</button>
+                    <button type="button" class="sort-btn" data-sort="az">A&ndash;Z</button>
+                  </div>
+                </div>
+
+                <div class="bookmark-tabs" id="category-tabs" role="tablist" aria-label="Kategori aplikasi">
+                  <button type="button" class="cat-tab active" data-cat="all">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l2.4 5.8L20.5 9l-4.6 4.1 1.3 6.2L12 16.2 6.8 19.3l1.3-6.2L3.5 9l6.1-1.2z"/>
+                    </svg>
+                    Semua
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="streaming">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Streaming
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="productivity">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"></path>
+                    </svg>
+                    Productivity
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="editing">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    </svg>
+                    Editing
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="musik">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                    Musik
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="edukasi">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    Edukasi
+                  </button>
+                  <button type="button" class="cat-tab" data-cat="favorites" id="cat-tab-fav">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 21s-7-4.5-9-9.2C1.5 8 4 5 7.3 5c1.9 0 3.6 1 4.7 2.5C13.1 6 14.8 5 16.7 5 20 5 22.5 8 21 11.8 19 16.5 12 21 12 21z"/>
+                    </svg>
+                    Favorit <span id="fav-count-pill"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div id="catalog-grid" class="catalog-grid"></div>
+
+            <div id="catalog-empty" class="empty-box" style="display: none;">
+              <h3 class="panel-title">Aplikasi tidak ditemukan</h3>
+              <p class="panel-sub">Coba kata kunci lain atau kembalikan filter kategori ke semua aplikasi.</p>
+              <button type="button" class="btn btn-cocoa" id="btn-reset-filters">Tampilkan Semua</button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Live Order Bag (Desktop >= 1040px) -->
+          <aside class="order-sidebar" aria-label="Keranjang Cepat">
+            <div class="order-bag-card">
+              <div class="order-bag-head">
+                <div>
+                  <h3 class="panel-title" style="font-size: 1.02rem;">Keranjang Order</h3>
+                  <span class="brand-handle" id="sidebar-subtitle">0 item dipilih</span>
+                </div>
+                <span class="section-count" id="sidebar-total-badge">Rp0</span>
+              </div>
+              <div class="order-bag-body" id="sidebar-bag-mount">
+                <!-- Shared interactive Cart & Checkout panel lives here on desktop -->
+                <div id="cart-shared-panel">
+                  <div id="drawer-empty" class="empty-box" style="padding: 22px 14px;">
+                    <h4 class="panel-title" style="font-size: 0.96rem;">Keranjang masih kosong</h4>
+                    <p class="panel-sub">Klik kartu aplikasi di sebelah kiri untuk memilih paket &amp; durasi.</p>
+                  </div>
+
+                  <div id="drawer-filled" class="form-stack" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span class="section-kicker" style="margin: 0;">Daftar Pesanan</span>
+                      <button type="button" id="btn-clear-cart" style="font-size: 0.76rem; font-weight: 700; color: #b8446c;">Kosongkan</button>
+                    </div>
+
+                    <div id="drawer-cart-list" class="form-stack"></div>
+
+                    <form id="checkout-form" class="form-stack">
+                      <div class="field">
+                        <label for="cust-name">Username X / Nama Kamu *</label>
+                        <input type="text" id="cust-name" class="input" placeholder="Contoh: @usernamekamu" required />
+                      </div>
+
+                      <div class="field">
+                        <label>Metode Pembayaran</label>
+                        <div class="pay-chips" id="pay-chips">
+                          <button type="button" class="pay-chip selected" data-pay="QRIS (All Payment)">QRIS</button>
+                          <button type="button" class="pay-chip" data-pay="DANA">DANA</button>
+                          <button type="button" class="pay-chip" data-pay="ShopeePay">ShopeePay</button>
+                          <button type="button" class="pay-chip" data-pay="GoPay">GoPay</button>
+                          <button type="button" class="pay-chip" data-pay="Transfer Bank (BCA/Seabank)">Bank</button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="cust-note">Catatan (opsional)</label>
+                        <input type="text" id="cust-note" class="input" placeholder="Email akun / request..." />
+                      </div>
+
+                      <div class="field">
+                        <label for="cust-voucher">Voucher (MOMO5 / DONGENG)</label>
+                        <div class="voucher-row">
+                          <input type="text" id="cust-voucher" class="input" placeholder="Kode voucher" />
+                          <button type="button" class="btn btn-gold" id="btn-apply-voucher" style="padding: 7px 12px; font-size: 0.8rem;">Pakai</button>
+                        </div>
+                        <span id="voucher-feedback" class="voucher-feedback"></span>
+                      </div>
+
+                      <div class="summary-card">
+                        <div class="sum-line">
+                          <span>Subtotal</span>
+                          <span id="sum-subtotal">Rp0</span>
+                        </div>
+                        <div class="sum-line" id="sum-disc-row" style="display: none;">
+                          <span>Diskon Voucher</span>
+                          <span id="sum-disc">-Rp0</span>
+                        </div>
+                        <div class="sum-line sum-total">
+                          <span>Total Bayar</span>
+                          <span id="sum-total">Rp0</span>
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-cocoa" id="btn-make-receipt" style="width: 100%;">
+                        Buat Format Order
+                      </button>
+                    </form>
+
+                    <div id="order-receipt" class="receipt-box" style="display: none;">
+                      <strong class="font-display">Struk Format Order Siap Kirim</strong>
+                      <pre id="order-receipt-pre" class="receipt-pre"></pre>
+                      <div class="btn-row-2">
+                        <button type="button" class="btn btn-paper" id="btn-copy-order" style="padding: 8px 10px; font-size: 0.78rem;">Salin</button>
+                        <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="btn btn-cocoa" style="padding: 8px 10px; font-size: 0.78rem;">
+                          DM @sunkielf
+                        </a>
+                      </div>
+                      <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="btn btn-sage" id="btn-send-order-wa" style="width: 100%; padding: 8px 12px; font-size: 0.8rem;">
+                        Kirim via WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUTE MEJA GARANSI -->
+    <section id="garansi" class="section">
+      <div class="wrap">
+        <div class="warranty-shell">
+          <!-- 3D Plush Pink Rose accent -->
+          <svg class="flower-3d flower-warranty-tr" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="46" rx="14" ry="8" transform="rotate(-28 18 46)" fill="url(#leaf3d)"/>
+            <ellipse cx="52" cy="48" rx="14" ry="8" transform="rotate(24 52 48)" fill="url(#leaf3d)"/>
+            <circle cx="36" cy="22" r="14" fill="url(#petalOuter)"/>
+            <circle cx="50" cy="34" r="14" fill="url(#petalOuter)"/>
+            <circle cx="44" cy="48" r="13.5" fill="url(#petalOuter)"/>
+            <circle cx="28" cy="48" r="13.5" fill="url(#petalOuter)"/>
+            <circle cx="22" cy="34" r="14" fill="url(#petalOuter)"/>
+            <circle cx="36" cy="28" r="10.5" fill="url(#petalMid)"/>
+            <circle cx="44" cy="36" r="10" fill="url(#petalMid)"/>
+            <circle cx="36" cy="43" r="10" fill="url(#petalMid)"/>
+            <circle cx="28" cy="36" r="10" fill="url(#petalMid)"/>
+            <circle cx="36" cy="36" r="8" fill="url(#roseCore)"/>
+            <ellipse cx="33.5" cy="33.5" rx="3" ry="1.8" transform="rotate(-25 33.5 33.5)" fill="#ffffff" opacity="0.75"/>
+          </svg>
+
+          <div class="warranty-banner-head">
+            <div class="catalog-head-left">
+              <span class="catalog-kicker" style="border-color: var(--sage); color: var(--sage-deep);">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Layanan Purna Jual
+              </span>
+              <h2 class="catalog-main-title">Meja Garansi &amp; Lacak Tiket</h2>
+            </div>
+            <span class="catalog-count-sticker" style="background: #ffffff; border-color: var(--sage); box-shadow: 0 3px 0 var(--sage); color: var(--sage-deep);">
+              Full Garansi Sesuai SNK
+            </span>
+          </div>
+
+          <div class="warranty-grid">
+            <div class="panel-card warranty-card-pink">
+              <div class="wcard-head wcard-head-pink">
+                <span class="wcard-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M12 8v4"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="panel-title">Ajukan Klaim Garansi</h3>
+                  <p class="panel-sub">Isi data sesuai transaksi terakhir. Garansi berlaku selama mematuhi SNK.</p>
+                </div>
+              </div>
+
+              <div class="wcard-body">
+                <form id="warranty-form" class="form-stack">
+                  <div class="field">
+                    <label for="w-order">Orderan &amp; Durasi *</label>
+                    <input type="text" id="w-order" class="input" placeholder="Contoh: Netflix 1P1U 1 Bulan" required />
+                  </div>
+                  <div class="field">
+                    <label for="w-email">Email Akun *</label>
+                    <input type="text" id="w-email" class="input" placeholder="emailakun@contoh.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="w-issue">Kendala *</label>
+                    <textarea id="w-issue" class="textarea" placeholder="Ceritakan kendala yang dialami..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-cocoa" id="btn-submit-warranty">Buat Tiket Garansi</button>
+                </form>
+
+                <div id="warranty-receipt" class="receipt-box" style="display: none;">
+                  <strong class="font-display" id="warranty-receipt-title">Tiket Garansi Siap Dikirim</strong>
+                  <pre id="warranty-receipt-pre" class="receipt-pre"></pre>
+                  <div class="btn-row-2">
+                    <button type="button" class="btn btn-paper" id="btn-copy-warranty">Salin Tiket</button>
+                    <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="btn btn-cocoa">Kirim ke @sunkielf</a>
+                  </div>
+                  <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="btn btn-sage" id="btn-send-warranty-wa">
+                    Kirim Tiket via WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card warranty-card-sky">
+              <div class="wcard-head wcard-head-sky">
+                <span class="wcard-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="panel-title">Lacak Status Tiket</h3>
+                  <p class="panel-sub">Masukkan ID tiket garansi untuk mengecek progres penanganan admin.</p>
+                </div>
+              </div>
+
+              <div class="wcard-body">
+                <form id="track-form" class="track-form">
+                  <input type="text" id="track-input" class="input" placeholder="Contoh: GRN-MOMO01" required />
+                  <button type="submit" class="btn btn-blush" id="btn-track">Lacak</button>
+                </form>
+
+                <div class="demo-chips">
+                  <span>Coba kode:</span>
+                  <button type="button" class="demo-chip" data-demo-ticket="GRN-MOMO01">GRN-MOMO01</button>
+                </div>
+
+                <div id="ticket-status-box" class="ticket-status-box">
+                  <div>
+                    <strong class="font-display" id="track-heading">GRN-MOMO01</strong>
+                    <p class="panel-sub" id="track-detail">Netflix 1P1U 1 Bulan &mdash; Sedang dicek admin @sunkielf</p>
+                  </div>
+                  <div class="timeline" id="track-timeline">
+                    <div class="tl-node done"><span class="tl-dot">1</span><span>Tiket Dibuat</span></div>
+                    <div class="tl-node current"><span class="tl-dot">2</span><span>Dicek Admin</span></div>
+                    <div class="tl-node"><span class="tl-dot">3</span><span>Selesai</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <img src="assets/avatar.png" alt="Momo" class="brand-avatar" style="width: 32px; height: 32px;" />
+        <span class="footer-note"><strong>Momo's Shop</strong> &mdash; Dongeng Sebelum Tidur</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="wa-pill" id="footer-wa-link">WhatsApp</a>
+        <a href="https://x.com/sunkielf" target="_blank" rel="noopener noreferrer" class="x-pill" id="footer-x-link">x.com/sunkielf</a>
+        <button type="button" class="admin-trigger-btn" id="btn-open-admin" aria-label="Buka Panel Admin">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BOTTOM NAVBAR WITH ICONS (Phone & Tablet < 1040px) -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi bawah">
+    <a href="#beranda" class="bnav-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="#cara-order" class="bnav-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Order</span>
+    </a>
+    <a href="#katalog" class="bnav-item active">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+      </svg>
+      <span>Katalog</span>
+    </a>
+    <a href="#garansi" class="bnav-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span>Garansi</span>
+    </a>
+    <button type="button" class="bnav-item" id="btn-mobile-fab" aria-label="Buka keranjang">
+      <span class="bnav-badge" id="fab-cart-count">0</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>Keranjang</span>
+    </button>
+  </nav>
+
+  <!-- SLIDE-OVER CART DRAWER (Mounts shared cart panel when opened) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Keranjang Belanja" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <div>
+        <h2 class="panel-title">Keranjang Belanja</h2>
+        <span class="brand-handle" id="drawer-subtitle">0 item dipilih</span>
+      </div>
+      <button type="button" class="drawer-close" id="btn-close-drawer" aria-label="Tutup keranjang">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-bag-mount"></div>
+  </aside>
+
+  <!-- PACKAGE LIST MODAL -->
+  <div id="modal-plans" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-plans-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+          <div id="modal-plans-logo" class="app-logo-tile"></div>
+          <div style="min-width: 0;">
+            <h3 id="modal-plans-title" class="panel-title">NETFLIX</h3>
+            <span id="modal-plans-sub" class="brand-handle">Pilih paket &amp; durasi</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-close" id="btn-close-plans" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-plans-list" class="modal-list"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-paper" id="btn-modal-dismiss" style="padding: 8px 16px;">Tutup</button>
+        <button type="button" class="btn btn-blush" id="btn-modal-open-cart" style="padding: 8px 16px;">Lihat Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="modal-admin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-sheet">
+      <div class="admin-head">
+        <div class="admin-head-left">
+          <span class="admin-head-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <div>
+            <h3 id="admin-modal-title" class="panel-title">Panel Admin &bull; Momo's Shop</h3>
+            <span class="brand-handle">Kelola aplikasi, harga, toko, voucher &amp; garansi</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 7px;">
+          <button type="button" class="btn-mini" id="btn-admin-lock-now" style="display: none;">Kunci</button>
+          <button type="button" class="drawer-close" id="btn-close-admin" aria-label="Tutup Panel Admin">&times;</button>
+        </div>
+      </div>
+
+      <div id="admin-lock" class="admin-body">
+        <form id="admin-login-form" class="admin-lock">
+          <div class="admin-lock-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h4 class="panel-title">Masuk Panel Admin</h4>
+          <p class="panel-sub">PIN default adalah <strong>1234</strong> (bisa diganti kapan saja di tab Pengaturan Toko).</p>
+          <input type="password" id="admin-pin-input" class="input" placeholder="Masukkan PIN (1234)" inputmode="numeric" required style="text-align: center; letter-spacing: 0.25em; font-size: 1rem;" />
+          <span id="admin-pin-err" class="voucher-feedback err"></span>
+          <button type="submit" class="btn btn-cocoa" id="btn-admin-unlock" style="width: 100%;">Buka Panel Admin</button>
+        </form>
+      </div>
+
+      <div id="admin-workspace" class="admin-workspace" style="display: none;">
+        <!-- Quick Stats Bar -->
+        <div class="admin-stats-bar">
+          <div class="admin-stat stat-pink">
+            <strong id="astat-apps">27</strong>
+            <span>Aplikasi</span>
+          </div>
+          <div class="admin-stat stat-gold">
+            <strong id="astat-vouchers">2</strong>
+            <span>Voucher</span>
+          </div>
+          <div class="admin-stat stat-sky">
+            <strong id="astat-tickets">1</strong>
+            <span>Tiket</span>
+          </div>
+          <div class="admin-stat stat-sage">
+            <strong id="astat-status">Open</strong>
+            <span>Status</span>
+          </div>
+        </div>
+
+        <div class="admin-tabs" id="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-admin-tab="apps">Aplikasi</button>
+          <button type="button" class="admin-tab" data-admin-tab="store">Toko &amp; WA</button>
+          <button type="button" class="admin-tab" data-admin-tab="vouchers">Voucher</button>
+          <button type="button" class="admin-tab" data-admin-tab="tickets">Garansi</button>
+          <button type="button" class="admin-tab" data-admin-tab="backup">Backup</button>
+        </div>
+
+        <div class="admin-body">
+          <!-- TAB 1: APPS CRUD -->
+          <div id="admin-pane-apps" class="admin-pane active">
+            <form id="admin-app-form" class="admin-card">
+              <div class="admin-card-head">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div id="af-logo-preview" class="app-logo-tile is-fallback" style="width: 44px; height: 44px; border-radius: 14px;">
+                    <span class="app-logo-fallback" style="background: #df7fa4;">AP</span>
+                  </div>
+                  <div>
+                    <h4 class="panel-title" id="admin-app-form-title">Tambah Aplikasi Baru</h4>
+                    <span class="panel-sub">Logo &amp; paket langsung tampil di katalog</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-mini" id="btn-cancel-edit" style="display: none;">Batal Edit</button>
+              </div>
+              <input type="hidden" id="af-id" />
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="af-name">Nama Aplikasi *</label>
+                  <input type="text" id="af-name" class="input" placeholder="Contoh: NOTION PLUS" required />
+                </div>
+                <div class="field">
+                  <label for="af-category">Kategori *</label>
+                  <select id="af-category" class="select-field">
+                    <option value="streaming">Streaming</option>
+                    <option value="productivity">Productivity</option>
+                    <option value="editing">Editing</option>
+                    <option value="musik">Musik</option>
+                    <option value="edukasi">Edukasi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="af-badge">Label / Badge</label>
+                  <input type="text" id="af-badge" class="input" placeholder="Contoh: Best Seller / Ready" />
+                </div>
+                <div class="field">
+                  <label for="af-domain">Domain Logo Otomatis / URL Logo</label>
+                  <input type="text" id="af-domain" class="input" placeholder="Contoh: notion.so atau https://..." />
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="af-logo-file">Atau Upload Gambar Logo (opsional)</label>
+                  <input type="file" id="af-logo-file" class="input" accept="image/*" style="padding: 6px 10px;" />
+                </div>
+                <div class="field">
+                  <label for="af-color">Warna Fallback Monogram</label>
+                  <input type="color" id="af-color" class="input" value="#df7fa4" style="height: 41px; padding: 4px 8px;" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="af-desc">Deskripsi Singkat *</label>
+                <input type="text" id="af-desc" class="input" placeholder="Penjelasan singkat fitur aplikasi..." required />
+              </div>
+              <div class="field">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label>Daftar Paket &amp; Harga *</label>
+                  <button type="button" class="btn-mini" id="btn-add-variant-row">+ Tambah Paket</button>
+                </div>
+                <div id="af-variants-list" class="form-stack"></div>
+              </div>
+              <button type="submit" class="btn btn-cocoa" id="btn-save-app">Simpan Aplikasi</button>
+            </form>
+
+            <div class="admin-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h4 class="panel-title">Daftar Aplikasi (<span id="admin-apps-count">0</span>)</h4>
+                <input type="search" id="admin-app-search" class="input" placeholder="Cari di admin..." style="max-width: 220px; padding: 6px 11px;" />
+              </div>
+              <div id="admin-apps-list" class="form-stack"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: STORE SETTINGS -->
+          <div id="admin-pane-store" class="admin-pane">
+            <form id="admin-store-form" class="admin-card">
+              <h4 class="panel-title">Pengaturan Profil Toko &amp; WhatsApp</h4>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="st-name">Nama Toko</label>
+                  <input type="text" id="st-name" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="st-status">Status Toko</label>
+                  <select id="st-status" class="select-field">
+                    <option value="Open Order">Open Order</option>
+                    <option value="Slow Respon">Slow Respon</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="st-x">Username X (tanpa @)</label>
+                  <input type="text" id="st-x" class="input" placeholder="sunkielf" required />
+                </div>
+                <div class="field">
+                  <label for="st-wa">Nomor WhatsApp (format 628...)</label>
+                  <input type="text" id="st-wa" class="input" placeholder="6281234567890" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="st-bio">Deskripsi / Bio Hero</label>
+                <textarea id="st-bio" class="textarea" required></textarea>
+              </div>
+              <div class="field">
+                <label for="st-pin">Ganti PIN Admin (kosongkan jika tidak diubah)</label>
+                <input type="password" id="st-pin" class="input" placeholder="PIN baru..." />
+              </div>
+              <button type="submit" class="btn btn-cocoa">Simpan Pengaturan</button>
+            </form>
+          </div>
+
+          <!-- TAB 3: VOUCHERS -->
+          <div id="admin-pane-vouchers" class="admin-pane">
+            <form id="admin-voucher-form" class="admin-card">
+              <h4 class="panel-title">Tambah Voucher Diskon</h4>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="vf-code">Kode Voucher *</label>
+                  <input type="text" id="vf-code" class="input" placeholder="Contoh: PROMO10" style="text-transform: uppercase;" required />
+                </div>
+                <div class="field">
+                  <label for="vf-type">Tipe Diskon</label>
+                  <select id="vf-type" class="select-field">
+                    <option value="percent">Persen (%)</option>
+                    <option value="flat">Nominal (Rp)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="vf-value">Nilai Diskon *</label>
+                <input type="number" id="vf-value" class="input" min="1" placeholder="Contoh: 10 atau 3000" required />
+              </div>
+              <button type="submit" class="btn btn-cocoa">Simpan Voucher</button>
+            </form>
+            <div class="admin-card">
+              <h4 class="panel-title">Voucher Aktif</h4>
+              <div id="admin-vouchers-list" class="form-stack"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: WARRANTY TICKETS -->
+          <div id="admin-pane-tickets" class="admin-pane">
+            <div class="admin-card">
+              <h4 class="panel-title">Daftar Tiket Garansi</h4>
+              <p class="panel-sub">Ubah status tiket agar langsung terupdate di fitur Lacak Status Tiket pelanggan.</p>
+              <div id="admin-tickets-list" class="form-stack"></div>
+            </div>
+          </div>
+
+          <!-- TAB 5: BACKUP / RESET -->
+          <div id="admin-pane-backup" class="admin-pane">
+            <div class="admin-card">
+              <h4 class="panel-title">Backup &amp; Restore Data</h4>
+              <p class="panel-sub">Semua perubahan tersimpan otomatis di browser ini. Gunakan Export/Import JSON untuk memindahkan data ke perangkat lain.</p>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-gold" id="btn-export-json">Export JSON</button>
+                <label class="btn btn-paper" style="cursor: pointer;">
+                  Import JSON
+                  <input type="file" id="input-import-json" accept="application/json" style="display: none;" />
+                </label>
+              </div>
+              <button type="button" class="btn btn-blush" id="btn-reset-all">Reset Semua ke Default</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=18"></script>
+</body>
+</html>
