@@ -5,7 +5,7 @@
     name: "Momo's Shop",
     status: 'Open Order',
     xUser: 'sunkielf',
-    waNumber: '628XXXXXXXXXX',
+    waNumber: '6285139938820',
     bio: 'Klik kartu aplikasi yang kamu mau untuk lihat daftar paketnya, masukkan keranjang, lalu kirim format order rapi ke DM X @sunkielf.',
     pin: '1234'
   };
