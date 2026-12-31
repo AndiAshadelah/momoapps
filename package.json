@@ -1,0 +1,12 @@
+{
+  "name": "momo-shop-catalog",
+  "version": "1.0.0",
+  "description": "Katalog App Premium Momo's Shop (@sunkielf) dengan Express.js & JSON backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

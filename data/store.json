@@ -1,0 +1,20 @@
+{
+  "name": "Momo's Shop",
+  "status": "Open Order",
+  "xUser": "sunkielf",
+  "waNumber": "6285143645159",
+  "bio": "Klik aplikasi untuk pilih durasi paket, cek pesanan langsung di keranjang samping, lalu kirim ke DM X @sunkielf atau WhatsApp.",
+  "pin": "140674",
+  "vouchers": {
+    "MOMO5": {
+      "type": "percent",
+      "value": 5,
+      "label": "Diskon 5% aktif!"
+    },
+    "DONGENG": {
+      "type": "flat",
+      "value": 2000,
+      "label": "Potongan Rp2.000 aktif!"
+    }
+  }
+}
